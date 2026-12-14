@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KLINIKALIGN · Dirección de arte (hoja de muestra)</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2563EB">
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232563EB'/%3E%3Cpath d='M8 15C10.5 19.5 21.5 19.5 24 15' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+<style>
+/* ===== Fuentes (archivos propios, subconjunto latino: incluye ñ, acentos, ¿ y ¡) ===== */
+@font-face{font-family:"Outfit";src:url(fonts/outfit-latin.woff2) format("woff2");font-weight:300 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Inter";src:url(fonts/inter-latin.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+
+/* ===== Tokens de KLINIKALIGN ===== */
+:root{
+  /* Color: identidad */
+  --brand:#2563EB;          /* azul cobalto: botones, enlaces, palabra clave, panel de portada */
+  --brand-press:#1D4ED8;    /* hover del botón (más oscuro: la letra blanca gana contraste) */
+  --brand-soft:#DBEAFE;     /* azul hielo: fondos suaves, chips, palabras sobre oscuro */
+  --cta:#2563EB; --cta-ink:#FFFFFF; --cta-hover:#1D4ED8;
+  --ink:#18181B; --bg:#FAFAFA; --surface:#FFFFFF; --line:#E4E4E7; --muted:#55555D;
+  --mark:#FEF08A;           /* solo para marcadores de datos pendientes */
+  /* Tipografía */
+  --font-display:"Outfit",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  /* Forma: del círculo del logo y de la referencia */
+  --r-xl:40px; --r-lg:28px; --r-md:18px; --r-pill:999px;
+  /* Movimiento (pareja de M en JS) */
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+  --ease-pop:cubic-bezier(.34,1.45,.64,1);
+  --dur:.95s; --dist:28px; --t-hover:.45s;
+  /* Espacio */
+  --gutter:clamp(16px,4vw,40px); --maxw:1360px; --section-y:clamp(52px,9vw,128px);
+  --shadow:0 28px 56px -26px rgba(37,99,235,.42);
+  --shadow-soft:0 18px 36px -22px rgba(24,24,27,.28);
+}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--font-body);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
+mark{background:var(--mark);color:var(--ink);padding:0 .25em;border-radius:4px}
+
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-smooth iframe{pointer-events:none}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+
+/* ===== Aviso de muestra ===== */
+.aviso-muestra{background:var(--ink);color:var(--brand-soft);font:500 12px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:10px 12px}
+
+/* ===== Isotipo mini (círculo + sonrisa) ===== */
+.iso-mini{width:22px;height:22px;flex:none}
+
+/* ===== Navegación ===== */
+.nav{position:relative;z-index:20}
+.nav__inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.logo{display:block;height:34px;width:auto}
+.logo-link{display:block;border-radius:8px}
+.nav__links{list-style:none;margin:0;padding:0}
+.nav__menu{position:relative;flex:none;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.nav__menu span{position:absolute;left:50%;top:50%;width:18px;height:2px;margin:-1px 0 0 -9px;background:var(--ink);border-radius:2px;transition:transform var(--t-hover) var(--ease)}
+.nav__menu span:first-child{transform:translateY(-4px)}
+.nav__menu span:last-child{transform:translateY(4px)}
+.nav.is-open .nav__menu span:first-child{transform:rotate(45deg)}
+.nav.is-open .nav__menu span:last-child{transform:rotate(-45deg)}
+.nav .nav__cta{display:none}
+@media (max-width:999.98px){
+  .nav__links{position:absolute;top:66px;left:var(--gutter);right:var(--gutter);display:grid;gap:2px;padding:8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-soft);opacity:0;visibility:hidden;translate:0 -8px;transition:opacity .3s var(--ease),translate .3s var(--ease),visibility 0s .3s}
+  .nav.is-open .nav__links{opacity:1;visibility:visible;translate:0 0;transition:opacity .3s var(--ease),translate .3s var(--ease)}
+  .nav__links a{display:block;padding:14px 16px;border-radius:12px;text-decoration:none;font-weight:500}
+  .nav__links a:active{background:var(--brand-soft)}
+}
+@media (min-width:1000px){
+  .nav__inner{height:84px}
+  .nav__menu{display:none}
+  .nav__links{display:flex;gap:2px;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-pill)}
+  .nav__links a{display:block;padding:10px 18px;border-radius:var(--r-pill);font:500 14px/1 var(--font-body);text-decoration:none;transition:background-color var(--t-hover) var(--ease)}
+  .nav__links a:hover{background:var(--brand-soft)}
+  .nav .nav__cta{display:inline-flex}
+}
+
+/* ===== Botones ===== */
+.btn{display:inline-flex;align-items:center;gap:14px;min-height:56px;padding:8px 8px 8px 26px;border:0;border-radius:var(--r-pill);font:600 16px/1 var(--font-body);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn--cta{background:var(--cta);color:var(--cta-ink);box-shadow:var(--shadow);transition:background-color var(--t-hover) var(--ease),scale .15s var(--ease)}
+@media (hover:hover){.btn--cta:hover{background:var(--cta-hover)}}
+.btn--cta:active{scale:.97}
+.btn--sm{min-height:48px;padding:6px 6px 6px 20px;font-size:14px;gap:10px}
+.btn__iso{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;flex:none}
+.btn--sm .btn__iso{width:36px;height:36px}
+.btn__iso svg{width:24px;height:24px;overflow:visible}
+/* Trazos de la sonrisa: largo fijo de 1000 (pathLength) y un hueco más largo que el trazo,
+   así con el desfase en 1010 no queda ningún punto visible y el dibujo avanza de izquierda a derecha */
+.btn__iso path{fill:none;stroke:var(--brand);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1000 1100}
+@media (hover:hover){.btn:hover .btn__iso path{animation:sonrie .8s cubic-bezier(.37,0,.63,1)}}
+@keyframes sonrie{from{stroke-dashoffset:1010}to{stroke-dashoffset:0}}
+.roll{position:relative;display:inline-block;overflow:hidden;vertical-align:top;line-height:1.3}
+.roll::after{content:attr(data-text);position:absolute;left:0;top:100%;width:100%}
+.roll,.roll::after{transition:transform var(--t-hover) var(--ease)}
+@media (hover:hover){a:hover>.roll,button:hover>.roll{transform:translateY(-100%)}}
+a:focus-visible>.roll{transform:translateY(-100%)}
+.link-flecha{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;text-decoration:none;color:var(--ink);background:linear-gradient(currentColor,currentColor) 0 calc(100% - 8px)/0 1.5px no-repeat;transition:background-size var(--t-hover) var(--ease)}
+.link-flecha svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:translate var(--t-hover) var(--ease)}
+@media (hover:hover){.link-flecha:hover{background-size:calc(100% - 28px) 1.5px}.link-flecha:hover svg{translate:4px 0}}
+.btn-demo{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:var(--r-pill);background:var(--surface);font:500 14px/1 var(--font-body);cursor:pointer;transition:border-color var(--t-hover) var(--ease),background-color var(--t-hover) var(--ease)}
+.btn-demo svg{width:14px;height:14px;fill:currentColor}
+@media (hover:hover){.btn-demo:hover{border-color:var(--brand);background:var(--brand-soft)}}
+
+/* ===== Portada ===== */
+.hero{display:grid;gap:28px;padding-top:10px;padding-bottom:28px}
+.hero__copy{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:var(--r-pill);background:var(--surface);border:1px solid var(--line);font:500 13.5px/1.2 var(--font-body)}
+.hero__titlewrap{position:relative;width:100%;padding-bottom:clamp(14px,2.4vw,30px)}
+.hero__title{font:800 clamp(50px,14.6vw,84px)/.9 var(--font-display);letter-spacing:-.045em}
+.hero__line{display:block;overflow:hidden;padding:.22em .14em .2em 0;margin:-.22em -.14em -.2em 0}
+.hero__line-in{display:block}
+.hero__light{font-weight:300;color:var(--brand);letter-spacing:-.035em}
+.letra{display:inline-block}
+.sonrisa{overflow:visible;pointer-events:none}
+.sonrisa path{fill:none;stroke:var(--brand);stroke-linecap:round;stroke-dasharray:1000 1100}
+.sonrisa--titulo{position:absolute;left:0;top:0;width:0;height:auto}
+.sonrisa--titulo path{stroke-width:8}
+.hero__lead{max-width:36ch;font-size:17px;line-height:1.55;color:var(--muted)}
+.hero__lead strong{color:var(--ink);font-weight:600}
+.hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px}
+.hero__stats{list-style:none;margin:6px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%}
+.hero__stats li+li{padding-left:14px;border-left:1px solid var(--line)}
+.hero__stats b{display:block;font:600 clamp(24px,6.6vw,34px)/1 var(--font-display);letter-spacing:-.03em}
+.hero__stats b small{font-size:.55em;font-weight:500;color:var(--brand);margin-left:2px}
+.hero__stats span{display:block;margin-top:6px;font-size:12.5px;line-height:1.35;color:var(--muted)}
+
+/* Panel azul */
+.hero__panel{position:relative;isolation:isolate;overflow:hidden;min-height:480px;border-radius:var(--r-xl);background:var(--brand);color:#fff}
+.hero__estado{position:absolute;top:16px;left:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid rgba(255,255,255,.45);border-radius:var(--r-pill);font:500 13px/1 var(--font-body)}
+.hero__estado i{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:latido 2.4s ease-out infinite}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}70%,100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+.hero__iso{position:absolute;left:50%;top:16%;width:min(60%,400px);translate:-50% 0}
+.hero__lente-wrap{position:relative;aspect-ratio:1}
+.anillo{position:absolute;border:1px solid rgba(255,255,255,.18);border-radius:50%;pointer-events:none}
+.anillo--1{inset:-11%}
+.anillo--2{inset:-24%;border-color:rgba(255,255,255,.11)}
+.hero__lente{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--brand-press);box-shadow:0 0 0 8px rgba(255,255,255,.14)}
+.hero__lente img{width:100%;height:100%;object-fit:cover}
+.sonrisa--panel{width:84%;height:auto;margin:-1% auto 0}
+.sonrisa--panel path{stroke:#fff;stroke-width:15}
+.chip--panel{position:absolute;z-index:3;gap:10px;padding:6px 16px 6px 6px;border:0;background:#fff;color:var(--ink);box-shadow:var(--shadow-soft);font-weight:500;white-space:nowrap}
+.chip--panel .iso-mini{width:28px;height:28px}
+.chip--a{top:13%;right:4%}
+.chip--b{top:43%;left:3%}
+.chip--c{display:none}
+.hero__resena{position:absolute;z-index:3;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:22px;background:#fff;color:var(--ink);box-shadow:var(--shadow-soft)}
+.hero__resena b{font:600 30px/1 var(--font-display);letter-spacing:-.03em}
+.estrellas{display:flex;gap:2px}
+.estrellas svg{width:15px;height:15px;fill:var(--brand)}
+.hero__resena p{font-size:13px;line-height:1.3;color:var(--muted)}
+.avatares{display:flex;margin-left:auto}
+.avatares span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid #fff;background:var(--brand-soft);color:var(--brand-press);font:600 12px/1 var(--font-display)}
+.avatares span+span{margin-left:-10px}
+.avatares span:nth-child(2){background:var(--ink);color:#fff}
+@media (min-width:1000px){
+  .hero{grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:clamp(28px,3vw,56px);min-height:min(calc(100svh - 84px - 32px),800px);padding-top:6px}
+  .hero__copy{justify-content:center;gap:26px;padding-right:8px}
+  .hero__title{font-size:clamp(74px,7.3vw,120px)}
+  .hero__lead{font-size:18px}
+  .hero__panel{min-height:600px}
+  .hero__estado{top:24px;left:24px}
+  .hero__iso{top:15%;width:min(50%,52svh,420px)}
+  .chip--a{top:30%;right:5%}
+  .chip--b{top:52%;left:5%}
+  .chip--c{display:inline-flex;bottom:9%;right:7%}
+  .hero__resena{left:auto;right:22px;top:22px;bottom:auto;width:auto;padding:10px 14px}
+  .hero__resena b{font-size:26px}
+}
+
+/* Controles de la muestra */
+.controles{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:4px}
+.controles__aviso{font-size:14px;color:var(--muted);max-width:60ch}
+
+/* ===== Secciones de la muestra ===== */
+.muestra{padding:var(--section-y) 0 0}
+.muestra__head{display:grid;gap:14px;max-width:820px;margin-bottom:clamp(22px,4vw,48px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 12.5px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.h2{font:700 clamp(34px,7.4vw,66px)/1.02 var(--font-display);letter-spacing:-.035em}
+.light{font-weight:300;color:var(--brand)}
+.lead{font-size:17px;color:var(--muted);max-width:58ch}
+.nota{font-size:14.5px;color:var(--muted);max-width:60ch;margin-top:20px}
+.linea-mask,.palabra-mask{padding:.14em .12em .14em 0;margin:-.14em -.12em -.14em 0}
+
+/* Paleta */
+.paleta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.swatch{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 10px 16px}
+.swatch__color{display:block;aspect-ratio:2/1;border-radius:12px;margin-bottom:12px}
+.swatch__color--borde{box-shadow:inset 0 0 0 1px var(--line)}
+.swatch b{display:block;font:600 16px/1.2 var(--font-display);padding:0 4px}
+.swatch code{display:block;font:500 12.5px/1.4 var(--font-body);color:var(--muted);padding:2px 4px 6px;letter-spacing:.02em}
+.swatch p{font-size:13.5px;line-height:1.45;color:var(--muted);padding:0 4px}
+.swatch small{display:inline-block;margin:0 4px 6px;padding:3px 8px;border-radius:var(--r-pill);background:var(--brand-soft);color:var(--brand-press);font:600 11px/1.2 var(--font-body)}
+@media (min-width:760px){.paleta{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.swatch__color{aspect-ratio:5/2}}
+
+/* Letras */
+.tipo{display:grid;gap:22px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,4vw,48px)}
+.tipo__label{font:600 12px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tipo__display{font:800 clamp(40px,9vw,92px)/.95 var(--font-display);letter-spacing:-.045em;margin-top:10px}
+.tipo__display .light{font-weight:300}
+.tipo__h3{font:600 clamp(24px,4vw,36px)/1.12 var(--font-display);letter-spacing:-.02em;margin-top:10px;max-width:22ch}
+.tipo__body{font-size:17px;line-height:1.65;color:var(--muted);margin-top:10px;max-width:58ch}
+@media (min-width:1000px){.tipo{grid-template-columns:1.25fr 1fr;column-gap:64px}.tipo>div:first-child{grid-row:span 2}}
+
+/* Elementos */
+.elementos{display:grid;gap:14px}
+.el{display:grid;gap:12px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:14px 14px 20px}
+.el__escena{position:relative;display:grid;place-items:center;height:150px;border-radius:var(--r-md);background:var(--bg);overflow:hidden}
+.el__escena--azul{background:var(--brand)}
+.el h3{font:600 22px/1.15 var(--font-display);letter-spacing:-.02em;padding:4px 6px 0}
+.el p{font-size:14.5px;line-height:1.5;color:var(--muted);padding:0 6px}
+.el .btn-demo{justify-self:start;margin:4px 6px 0}
+.sonrisa--demo{width:62%}
+.sonrisa--demo path{stroke:#fff;stroke-width:16}
+.lente-demo{width:128px;height:128px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 7px var(--brand-soft)}
+.lente-demo img{width:100%;height:100%;object-fit:cover}
+.el .alinear-demo{font:300 clamp(46px,12vw,64px)/1 var(--font-display);letter-spacing:-.035em;color:var(--brand);padding:.2em 0}
+.regleta{display:flex;align-items:flex-end;gap:8px;height:96px}
+.regleta i{display:block;width:16px;height:100%;border-radius:10px 10px 6px 6px;background:var(--brand);transform-origin:50% 100%}
+.regleta i:nth-child(3n+2){background:var(--brand-soft);box-shadow:inset 0 0 0 1px rgba(37,99,235,.25)}
+.regleta i:nth-child(5){background:var(--ink)}
+@media (min-width:760px){.elementos{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.el__escena{height:200px}}
+@media (min-width:1200px){.elementos{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Botón y tarjeta */
+.bt{display:grid;gap:18px}
+.bt__boton{display:grid;gap:8px;align-content:start;justify-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(22px,4vw,40px)}
+.bt__boton .nota{margin-top:10px}
+.card-serv{position:relative;display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px 22px 18px;transition:border-color var(--t-hover) var(--ease),box-shadow var(--t-hover) var(--ease)}
+@media (hover:hover){.card-serv:hover{border-color:rgba(37,99,235,.35);box-shadow:var(--shadow)}.card-serv:hover .card-serv__num{color:var(--brand)}}
+.card-serv__num{font:200 clamp(64px,14vw,92px)/.85 var(--font-display);letter-spacing:-.05em;color:var(--brand-soft);-webkit-text-stroke:1.5px var(--brand);transition:color var(--t-hover) var(--ease)}
+.card-serv__top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.card-serv__ico{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--brand-soft)}
+.card-serv__ico svg{width:24px;height:24px;fill:none;stroke:var(--brand);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card-serv__t{font:600 24px/1.15 var(--font-display);letter-spacing:-.02em}
+.card-serv p{font-size:15px;line-height:1.55;color:var(--muted)}
+.card-serv__pie{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
+.card-serv__pie .link-flecha{color:var(--brand)}
+.precio{font-size:13.5px;color:var(--muted)}
+@media (min-width:900px){.bt{grid-template-columns:1fr 1fr;align-items:start}}
+
+/* Movimiento */
+.mov{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:mov}
+.mov li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;font-size:15.5px;color:var(--muted);counter-increment:mov}
+.mov li::before{content:counter(mov,decimal-leading-zero);font:300 26px/1 var(--font-display);color:var(--brand);padding-top:2px}
+.mov b{color:var(--ink);font-weight:600}
+@media (min-width:900px){.mov{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+
+.pie{margin-top:var(--section-y);padding:28px var(--gutter);border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+
+/* ===== Estados ocultos para la entrada: SOLO con JS y con rescate por tiempo ===== */
+.js:not(.gsap-listo) .hero__line-in{transform:translateY(135%);animation:rescateT 0s 5s forwards}
+.js:not(.gsap-listo) [data-hero-in],.js:not(.gsap-listo) [data-chip],.js:not(.gsap-listo) [data-anillo]{visibility:hidden;animation:rescateV 0s 5s forwards}
+.js:not(.gsap-listo) [data-panel]{clip-path:inset(0 0 0 100% round 40px);animation:rescateC 0s 5s forwards}
+.js:not(.gsap-listo) [data-lente]{clip-path:circle(0% at 50% 50%);animation:rescateC 0s 5s forwards}
+.js:not(.gsap-listo) .sonrisa--anima path,.js:not(.gsap-listo) [data-cta-sonrisa]{stroke-dashoffset:1010;animation:rescateD 0s 5s forwards}
+@keyframes rescateT{to{transform:none}}
+@keyframes rescateV{to{visibility:visible}}
+@keyframes rescateC{to{clip-path:none}}
+@keyframes rescateD{to{stroke-dashoffset:0}}
+
+/* ===== Menos movimiento ===== */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
+  .js:not(.gsap-listo) .hero__line-in{transform:none}
+  .js:not(.gsap-listo) [data-hero-in],.js:not(.gsap-listo) [data-chip],.js:not(.gsap-listo) [data-anillo]{visibility:visible}
+  .js:not(.gsap-listo) [data-panel],.js:not(.gsap-listo) [data-lente]{clip-path:none}
+  .js:not(.gsap-listo) .sonrisa--anima path,.js:not(.gsap-listo) [data-cta-sonrisa]{stroke-dashoffset:0}
+  .hero__estado i{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Sprite: el isotipo de la marca (círculo + sonrisa), tomado del logo -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="iso" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2563EB"/><path d="M8 15C10.5 19.5 21.5 19.5 24 15" stroke="#fff" stroke-width="2.8" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="flecha" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="estrella" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.1 6.4 20l1.1-6.2L2.9 9.4l6.3-.9z"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+</svg>
+
+<p class="aviso-muestra">Hoja de muestra · no se publica</p>
+
+<!-- ===== INICIO Navegación ===== -->
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo-link" href="#inicio" aria-label="KLINIKALIGN, inicio">
+      <!-- Logo tal cual (sus letras son texto, no curvas: ver Por validar) -->
+      <svg class="logo" viewBox="2 6 208 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KLINIKALIGN">
+        <circle cx="22" cy="24" r="16" fill="#2563EB"/>
+        <path d="M14 23C16.5 27.5 27.5 27.5 30 23" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+        <text x="46" y="30" fill="#18181B" font-family="sans-serif" font-size="22" font-weight="800" letter-spacing="0.5">KLINIK<tspan fill="#2563EB" font-weight="400">ALIGN</tspan></text>
+      </svg>
+    </a>
+    <ul class="nav__links" id="menu">
+      <li><a href="#muestra">Tratamientos</a></li>
+      <li><a href="#muestra">Cómo funciona</a></li>
+      <li><a href="#muestra">Equipo</a></li>
+      <li><a href="#muestra">Opiniones</a></li>
+      <li><a href="#muestra">Preguntas</a></li>
+    </ul>
+    <a class="btn btn--cta btn--sm nav__cta" href="#boton">
+      <span class="roll" data-text="Agenda tu valoración">Agenda tu valoración</span>
+      <span class="btn__iso" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1000"d="M6 11.5C8 16 16 16 18 11.5"/></svg></span>
+    </a>
+    <button class="nav__menu" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
+  </div>
+</header>
+<!-- ===== FIN Navegación ===== -->
+
+<main id="inicio">
+
+<!-- ===== INICIO Portada (con la animación firma) ===== -->
+<section class="wrap hero" data-portada aria-labelledby="titulo-portada">
+  <div class="hero__copy">
+    <p class="chip" data-hero-in><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg> Clínica dental digital</p>
+
+    <div class="hero__titlewrap">
+      <h1 class="hero__title" id="titulo-portada" aria-label="Sonrisas alineadas, sin miedo.">
+        <span class="hero__line" aria-hidden="true"><span class="hero__line-in">Sonrisas</span></span>
+        <span class="hero__line" aria-hidden="true"><span class="hero__line-in"><span class="hero__light" data-alinear>alineadas,</span></span></span>
+        <span class="hero__line" aria-hidden="true"><span class="hero__line-in"><span data-ultima>sin miedo.</span></span></span>
+      </h1>
+      <!-- La sonrisa del logo subraya la última línea (fuera del título para que la máscara no la corte) -->
+      <svg class="sonrisa sonrisa--titulo sonrisa--anima" data-sonrisa-titulo viewBox="0 0 300 26" aria-hidden="true" focusable="false"><path pathLength="1000"d="M7 6C58 22 242 22 293 6"/></svg>
+    </div>
+
+    <p class="hero__lead" data-hero-in>Diagnóstico con escáner 3D, plan claro y <strong>precio por escrito antes de empezar</strong>. Odontología moderna que se siente ligera.</p>
+
+    <div class="hero__actions" data-hero-in>
+      <a class="btn btn--cta" href="#boton" data-magnetic>
+        <span class="roll" data-text="Agenda tu valoración">Agenda tu valoración</span>
+        <span class="btn__iso" aria-hidden="true"><svg viewBox="0 0 24 24"><path data-cta-sonrisa pathLength="1000"d="M6 11.5C8 16 16 16 18 11.5"/></svg></span>
+      </a>
+      <a class="link-flecha" href="#elementos">Ver tratamientos <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+    </div>
+
+    <ul class="hero__stats" data-hero-in>
+      <li><b>30<small>min</small></b><span>para tu diagnóstico 3D</span></li>
+      <li><b>0</b><span>sorpresas: precio por escrito</span></li>
+      <li><b>12<small>meses</small></b><span>para pagar tu tratamiento</span></li>
+    </ul>
+  </div>
+
+  <div class="hero__panel" data-panel>
+    <p class="hero__estado" data-chip><i aria-hidden="true"></i> Abierto hoy · 8:00 a 19:00</p>
+
+    <div class="hero__iso">
+      <div class="hero__lente-wrap">
+        <span class="anillo anillo--1" data-anillo aria-hidden="true"></span>
+        <span class="anillo anillo--2" data-anillo aria-hidden="true"></span>
+        <div class="hero__lente" data-lente>
+          <img src="img/hero-sonrisa.webp" width="500" height="500" alt="Paciente sonriendo mientras le comparan el tono de sus dientes con una guía de color" fetchpriority="high">
+        </div>
+      </div>
+      <!-- La sonrisa del logo, en grande, bajo el lente: juntos forman el isotipo -->
+      <svg class="sonrisa sonrisa--panel sonrisa--anima" data-sonrisa-panel viewBox="0 0 300 96" aria-hidden="true" focusable="false"><path pathLength="1000"d="M20 14C61 87 239 87 280 14"/></svg>
+    </div>
+
+    <span class="chip chip--panel chip--a" data-chip><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg> Ortodoncia invisible</span>
+    <span class="chip chip--panel chip--b" data-chip><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg> Escáner 3D</span>
+    <span class="chip chip--panel chip--c" data-chip><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg> Blanqueamiento</span>
+
+    <div class="hero__resena" data-chip>
+      <b>4.9</b>
+      <div>
+        <div class="estrellas" role="img" aria-label="5 de 5 estrellas"><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg><svg><use href="#estrella"/></svg></div>
+        <p>312 opiniones en Google</p>
+      </div>
+      <div class="avatares" aria-hidden="true"><span>MC</span><span>JR</span><span>LP</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap controles">
+  <button type="button" class="btn-demo" data-ver-de-nuevo><svg aria-hidden="true"><use href="#play"/></svg> Ver de nuevo</button>
+  <span class="controles__aviso" data-aviso-rm hidden>Tienes activado «Reducir movimiento»: aquí ves una versión sin desplazamientos. Apágalo para ver la animación completa.</span>
+</div>
+<!-- ===== FIN Portada ===== -->
+
+<!-- ===== INICIO La idea + elementos ===== -->
+<section class="muestra" id="elementos">
+  <div class="wrap">
+    <header class="muestra__head" id="muestra">
+      <p class="eyebrow"><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg> La idea</p>
+      <h2 class="h2" data-split>Todo llega un poco torcido <span class="light">y&nbsp;se&nbsp;alinea.</span></h2>
+      <p class="lead" data-reveal>Como una sonrisa con alineadores: cada pieza encuentra su lugar con un pequeño clic. Estas cuatro piezas salen de tu logo y se repiten en toda la página.</p>
+    </header>
+
+    <div class="elementos">
+      <article class="el" data-demo="sonrisa" data-reveal>
+        <div class="el__escena el__escena--azul"><svg class="sonrisa sonrisa--demo" viewBox="0 0 300 96" aria-hidden="true"><path pathLength="1000"d="M20 14C61 87 239 87 280 14"/></svg></div>
+        <h3>La sonrisa</h3>
+        <p>La curva de tu logo. Subraya la frase clave y siempre se dibuja, como un trazo a mano.</p>
+        <button class="btn-demo" type="button" data-demo-play><svg aria-hidden="true"><use href="#play"/></svg> Ver cómo se mueve</button>
+      </article>
+
+      <article class="el" data-demo="lente" data-reveal>
+        <div class="el__escena"><div class="lente-demo"><img src="img/doctor-lente.webp" width="600" height="600" alt="Especialista del equipo" loading="lazy"></div></div>
+        <h3>El lente</h3>
+        <p>El círculo de tu logo. Las fotos se asoman por él y se abren desde el centro.</p>
+        <button class="btn-demo" type="button" data-demo-play><svg aria-hidden="true"><use href="#play"/></svg> Ver cómo se mueve</button>
+      </article>
+
+      <article class="el" data-demo="alinear" data-reveal>
+        <div class="el__escena"><p class="alinear-demo" data-alinear-demo>alineada</p></div>
+        <h3>La alineación</h3>
+        <p>Lo que llega torcido se acomoda con un clic. Es el gesto de tu marca: en la portada, en tratamientos y al cierre.</p>
+        <button class="btn-demo" type="button" data-demo-play><svg aria-hidden="true"><use href="#play"/></svg> Ver cómo se mueve</button>
+      </article>
+
+      <article class="el" data-demo="regleta" data-reveal>
+        <div class="el__escena"><div class="regleta" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <h3>La regleta</h3>
+        <p>Barras que se emparejan, como una guía de color. Marcan el avance en «Tu primera visita».</p>
+        <button class="btn-demo" type="button" data-demo-play><svg aria-hidden="true"><use href="#play"/></svg> Ver cómo se mueve</button>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ===== FIN La idea + elementos ===== -->
+
+<!-- ===== INICIO Colores ===== -->
+<section class="muestra" id="colores">
+  <div class="wrap">
+    <header class="muestra__head">
+      <p class="eyebrow"><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg> Tus colores</p>
+      <h2 class="h2" data-split>Azul que da confianza, <span class="light">blanco que respira.</span></h2>
+    </header>
+    <ul class="paleta">
+      <li class="swatch" data-reveal><span class="swatch__color" style="background:#2563EB"></span><b>Azul cobalto</b><code>#2563EB</code><p>Botones, enlaces, la palabra clave de cada título y el panel de la portada.</p></li>
+      <li class="swatch" data-reveal><span class="swatch__color" style="background:#18181B"></span><b>Carbón</b><code>#18181B</code><p>Títulos, textos y una sección oscura de confianza.</p></li>
+      <li class="swatch" data-reveal><span class="swatch__color swatch__color--borde" style="background:#FAFAFA"></span><b>Fondo</b><code>#FAFAFA</code><p>El fondo de toda la página: limpio, sin ser blanco puro.</p></li>
+      <li class="swatch" data-reveal><span class="swatch__color" style="background:#DBEAFE"></span><b>Azul hielo</b><code>#DBEAFE</code><p>Fondos suaves, íconos y las palabras destacadas sobre el carbón.</p></li>
+      <li class="swatch" data-reveal><span class="swatch__color" style="background:#1D4ED8"></span><small>Sale de tu azul</small><b>Azul profundo</b><code>#1D4ED8</code><p>El botón cuando pasas el mouse.</p></li>
+      <li class="swatch" data-reveal><span class="swatch__color" style="background:#55555D"></span><small>Sale de tu carbón</small><b>Gris de apoyo</b><code>#55555D</code><p>Textos secundarios, para que se lean cómodos.</p></li>
+    </ul>
+    <p class="nota" data-reveal>Los botones van en azul cobalto con letra blanca: se leen bien. Sobre el carbón, las letras van en azul hielo, porque el cobalto ahí se pierde.</p>
+  </div>
+</section>
+<!-- ===== FIN Colores ===== -->
+
+<!-- ===== INICIO Letras ===== -->
+<section class="muestra" id="letras">
+  <div class="wrap">
+    <header class="muestra__head">
+      <p class="eyebrow"><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg> Tus letras</p>
+      <h2 class="h2" data-split>Outfit para hablar fuerte, <span class="light">Inter para explicar claro.</span></h2>
+    </header>
+    <div class="tipo" data-reveal>
+      <div>
+        <p class="tipo__label">Titulares · Outfit</p>
+        <p class="tipo__display">Ortodoncia <span class="light">invisible,</span> sin brackets.</p>
+      </div>
+      <div>
+        <p class="tipo__label">Títulos de sección · Outfit</p>
+        <p class="tipo__h3">Tu plan y tu precio, por escrito desde el primer día.</p>
+      </div>
+      <div>
+        <p class="tipo__label">Textos · Inter</p>
+        <p class="tipo__body">En tu primera visita escaneamos tu boca en 3D, te mostramos cómo quedaría tu sonrisa y te entregamos un plan con tiempos y costos. ¿Te da nervios? Vamos a tu ritmo.</p>
+      </div>
+    </div>
+    <p class="nota" data-reveal>Como en tu logo: una palabra gruesa en carbón y otra delgada en azul. Esa mezcla vive en todos los títulos.</p>
+  </div>
+</section>
+<!-- ===== FIN Letras ===== -->
+
+<!-- ===== INICIO Botón y tarjeta ===== -->
+<section class="muestra" id="boton">
+  <div class="wrap">
+    <header class="muestra__head">
+      <p class="eyebrow"><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg> Botón y tarjeta</p>
+      <h2 class="h2" data-split>Un solo verbo en toda la página: <span class="light">agenda.</span></h2>
+    </header>
+    <div class="bt">
+      <div class="bt__boton" data-reveal>
+        <a class="btn btn--cta" href="#boton">
+          <span class="roll" data-text="Agenda tu valoración">Agenda tu valoración</span>
+          <span class="btn__iso" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1000"d="M6 11.5C8 16 16 16 18 11.5"/></svg></span>
+        </a>
+        <p class="nota">Pasa el mouse: el texto rueda y la sonrisa del ícono se vuelve a dibujar. Al tocarlo, el botón se hunde un poco.</p>
+      </div>
+
+      <div data-demo="tarjeta">
+        <article class="card-serv" data-tarjeta>
+          <div class="card-serv__top">
+            <span class="card-serv__num" aria-hidden="true">01</span>
+            <span class="card-serv__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5c-2 0-3.5 1.6-3.5 4 0 3 1.3 4.6 2 7.5.6 2.4 1 4 2.2 4 1.3 0 1.4-2.4 2.1-4.2.4-1 .9-1.6 2.2-1.6s1.8.6 2.2 1.6c.7 1.8.8 4.2 2.1 4.2 1.2 0 1.6-1.6 2.2-4 .7-2.9 2-4.5 2-7.5 0-2.4-1.5-4-3.5-4-1.8 0-2.7 1.1-5 1.1S8.8 4.5 7 4.5z"/></svg></span>
+          </div>
+          <h3 class="card-serv__t">Ortodoncia invisible</h3>
+          <p>Alineadores transparentes hechos con tu escaneo 3D. Ves tu sonrisa final antes de empezar.</p>
+          <div class="card-serv__pie">
+            <a class="link-flecha" href="#boton">Agenda por WhatsApp <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+            <span class="precio">Desde <mark>[PRECIO]</mark></span>
+          </div>
+        </article>
+        <button class="btn-demo" type="button" data-demo-play style="margin-top:14px"><svg aria-hidden="true"><use href="#play"/></svg> Ver cómo entra</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== FIN Botón y tarjeta ===== -->
+
+<!-- ===== INICIO Movimiento ===== -->
+<section class="muestra" id="movimiento">
+  <div class="wrap">
+    <header class="muestra__head">
+      <p class="eyebrow"><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg> Cómo se mueve</p>
+      <h2 class="h2" data-split>Fresca, precisa <span class="light">y sin mareos.</span></h2>
+    </header>
+    <ol class="mov">
+      <li data-reveal><span><b>Ágil, con un clic al final.</b> Todo entra rápido y se asienta con un rebote mínimo, como un alineador que encaja.</span></li>
+      <li data-reveal><span><b>Fotos que se abren desde el centro,</b> por el lente de tu logo. Nunca de golpe.</span></li>
+      <li data-reveal><span><b>Un gesto por sección.</b> Lo demás aparece suave para no distraer de lo importante: agendar.</span></li>
+      <li data-reveal><span><b>Scroll suave en computadora</b> y natural en el celular. Si alguien pide menos movimiento, todo se ve completo y quieto.</span></li>
+    </ol>
+  </div>
+</section>
+<!-- ===== FIN Movimiento ===== -->
+
+</main>
+
+<footer class="pie">KLINIKALIGN · Dirección de arte · Hoja de muestra, no se publica</footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/firma.js?v=20261208b" defer></script>
+</body>
+</html>
