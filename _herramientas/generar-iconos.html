@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Generar íconos e imagen para compartir (solo desarrollo)</title>
+<style>
+@font-face{font-family:"Outfit";src:url(../fonts/outfit-latin.woff2) format("woff2");font-weight:300 800}
+@font-face{font-family:"Inter";src:url(../fonts/inter-latin.woff2) format("woff2");font-weight:400 600}
+body{font:14px system-ui;padding:20px;background:#eee}
+canvas{display:block;margin:12px 0;max-width:100%;box-shadow:0 0 0 1px #ccc}
+</style></head>
+<body>
+<h1>Íconos e imagen para compartir</h1>
+<pre id="log"></pre>
+<script>
+// Herramienta local: dibuja og-imagen.jpg (1200x630), apple-touch-icon.png (180) y favicon-32.png, y los guarda en img/. No se publica.
+const log = (m) => { document.getElementById('log').textContent += m + '\n'; };
+const load = (src) => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; });
+const guardar = async (c, ruta, tipo, q) => {
+  const blob = await new Promise((r) => c.toBlob(r, tipo, q));
+  const r = await fetch('/__guardar?ruta=' + encodeURIComponent(ruta), { method: 'POST', body: blob });
+  log(`${ruta}  ${c.width}x${c.height}  ${(blob.size / 1024).toFixed(1)} KB -> ${await r.text()}`);
+  return blob.size;
+};
+const lienzo = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; document.body.appendChild(c); return c; };
+// La sonrisa del isotipo (viewBox 32): M8 15 C10.5 19.5 21.5 19.5 24 15
+const sonrisa = (g, s, ox, oy, grosor, color) => {
+  g.save(); g.translate(ox, oy); g.scale(s, s);
+  g.beginPath(); g.moveTo(8, 15); g.bezierCurveTo(10.5, 19.5, 21.5, 19.5, 24, 15);
+  g.lineWidth = grosor / s; g.lineCap = 'round'; g.strokeStyle = color; g.stroke(); g.restore();
+};
+
+(async () => {
+  await Promise.all(['800 64px Outfit', '300 64px Outfit', '500 24px Inter', '600 24px Inter'].map((f) => document.fonts.load(f)));
+  const AZUL = '#2563EB', HIELO = '#DBEAFE';
+
+  /* 1. Imagen para compartir: lo importante al centro (algunas apps la recortan en cuadro) */
+  {
+    const c = lienzo(1200, 630); const g = c.getContext('2d');
+    g.fillStyle = AZUL; g.fillRect(0, 0, 1200, 630);
+    // anillos del lente
+    g.strokeStyle = 'rgba(255,255,255,.16)'; g.lineWidth = 1.5;
+    [150, 205].forEach((r) => { g.beginPath(); g.arc(600, 205, r, 0, Math.PI * 2); g.stroke(); });
+    // lente con la foto
+    const foto = await load('../img/hero-sonrisa.webp');
+    g.save(); g.beginPath(); g.arc(600, 205, 118, 0, Math.PI * 2); g.closePath(); g.clip();
+    g.drawImage(foto, 600 - 118, 205 - 118, 236, 236); g.restore();
+    g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 10; g.beginPath(); g.arc(600, 205, 123, 0, Math.PI * 2); g.stroke();
+    // sonrisa blanca bajo el lente (juntos forman el isotipo)
+    g.beginPath(); g.moveTo(462, 330); g.bezierCurveTo(500, 392, 700, 392, 738, 330);
+    g.lineWidth = 18; g.lineCap = 'round'; g.strokeStyle = '#fff'; g.stroke();
+    // titular con doble peso: "Sonrisas" y "sin miedo." gruesas en blanco, "alineadas," delgada en hielo
+    const partes = [['Sonrisas ', '800', '#fff'], ['alineadas, ', '300', HIELO], ['sin miedo.', '800', '#fff']];
+    const tam = 70;
+    const ancho = partes.reduce((s, [t, w]) => { g.font = `${w} ${tam}px Outfit`; return s + g.measureText(t).width; }, 0);
+    let x = 600 - ancho / 2;
+    g.textBaseline = 'alphabetic';
+    partes.forEach(([t, w, col]) => { g.font = `${w} ${tam}px Outfit`; g.fillStyle = col; g.fillText(t, x, 492); x += g.measureText(t).width; });
+    // línea de oficio y lugar
+    g.font = '500 26px Inter'; g.fillStyle = '#fff'; g.textAlign = 'center';
+    g.fillText('Clínica dental digital · El Poblado, Medellín', 600, 552);
+    // marca arriba a la izquierda
+    g.textAlign = 'left';
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(78, 64, 18, 0, Math.PI * 2); g.fill();
+    sonrisa(g, 36 / 32, 78 - 18, 64 - 18, 3.2, AZUL);
+    g.font = '800 24px Outfit'; g.fillStyle = '#fff'; g.fillText('KLINIK', 108, 73);
+    const wK = g.measureText('KLINIK').width; g.font = '400 24px Outfit'; g.fillStyle = HIELO; g.fillText('ALIGN', 108 + wK, 73);
+    await guardar(c, 'img/og-imagen.jpg', 'image/jpeg', 0.86);
+  }
+
+  /* 2. apple-touch-icon: fondo sólido (si es transparente el iPhone le pone negro) */
+  {
+    const c = lienzo(180, 180); const g = c.getContext('2d');
+    g.fillStyle = AZUL; g.fillRect(0, 0, 180, 180);
+    g.strokeStyle = 'rgba(255,255,255,.22)'; g.lineWidth = 3; g.beginPath(); g.arc(90, 90, 62, 0, Math.PI * 2); g.stroke();
+    sonrisa(g, 6, 90 - 16 * 6, 90 - 16.7 * 6, 17, '#fff');
+    await guardar(c, 'img/apple-touch-icon.png', 'image/png');
+  }
+
+  /* 3. favicon de 32 px (el JS de PowerShell lo envuelve en favicon.ico) */
+  {
+    const c = lienzo(32, 32); const g = c.getContext('2d');
+    g.fillStyle = AZUL; g.beginPath(); g.arc(16, 16, 16, 0, Math.PI * 2); g.fill();
+    sonrisa(g, 1, 0, 0, 2.8, '#fff');
+    await guardar(c, 'img/favicon-32.png', 'image/png');
+  }
+  log('LISTO');
+  window.__listo = true;
+})().catch((e) => log('ERROR ' + e));
+</script>
+</body></html>

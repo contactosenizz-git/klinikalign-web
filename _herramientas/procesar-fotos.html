@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Procesar fotos (solo desarrollo)</title></head>
+<body style="font:14px system-ui;padding:20px">
+<h1>Procesar fotos a WebP</h1>
+<pre id="log"></pre>
+<script>
+// Herramienta local: recorta, cambia tamaño y guarda en img/ como WebP. No se publica.
+const jobs = [
+  // Foto de la portada: rostro y sonrisa con la guía de color (fuente 900x500)
+  { src: '../materiales/fotos/guia-de-color.jpg', out: 'img/hero-sonrisa.webp', crop: [205, 0, 500, 500], w: 500, q: 0.84 },
+  { src: '../materiales/fotos/guia-de-color.jpg', out: 'img/guia-color-900.webp', crop: null, w: 900, q: 0.8 },
+  { src: '../materiales/fotos/sonrisa-instrumentos.webp', out: 'img/sonrisa-instrumentos-900.webp', crop: null, w: 900, q: 0.8 },
+  { src: '../materiales/fotos/sonrisa-instrumentos.webp', out: 'img/sonrisa-pastilla.webp', crop: [300, 170, 520, 260], w: 360, q: 0.82 },
+  // Equipo: recorte que deja fuera bordados, gafete y logos de otra clínica (y < 1150)
+  { src: '../materiales/fotos/equipo.jpg', out: 'img/equipo-1600.webp', crop: [0, 0, 2560, 1150], w: 1600, q: 0.78 },
+  { src: '../materiales/fotos/equipo.jpg', out: 'img/equipo-800.webp', crop: [0, 0, 2560, 1150], w: 800, q: 0.78 },
+  { src: '../materiales/fotos/equipo.jpg', out: 'img/equipo-trio-900.webp', crop: [1180, 520, 980, 620], w: 900, q: 0.8 },
+  { src: '../materiales/fotos/equipo.jpg', out: 'img/doctor-lente.webp', crop: [480, 40, 720, 720], w: 600, q: 0.82 },
+];
+const log = (m) => { document.getElementById('log').textContent += m + '\n'; };
+const load = (src) => new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = src; });
+(async () => {
+  const done = [];
+  for (const j of jobs) {
+    try {
+      const img = await load(j.src);
+      const [sx, sy, sw, sh] = j.crop || [0, 0, img.naturalWidth, img.naturalHeight];
+      const w = Math.min(j.w, sw);
+      const h = Math.round(sh * (w / sw));
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d'); g.imageSmoothingQuality = 'high';
+      g.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+      const blob = await new Promise((r) => c.toBlob(r, 'image/webp', j.q));
+      const r = await fetch('/__guardar?ruta=' + encodeURIComponent(j.out), { method: 'POST', body: blob });
+      log(`${j.out}  ${w}x${h}  ${(blob.size / 1024).toFixed(1)} KB  fuente ${img.naturalWidth}x${img.naturalHeight}  -> ${await r.text()}`);
+      done.push({ out: j.out, w, h, kb: +(blob.size / 1024).toFixed(1) });
+    } catch (e) { log('ERROR ' + j.out + ' ' + e); }
+  }
+  window.__resultado = done;
+  log('LISTO');
+})();
+</script>
+</body></html>
