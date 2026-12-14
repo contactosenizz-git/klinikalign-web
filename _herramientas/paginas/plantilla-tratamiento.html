@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es-CO" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESC}}">
+<!-- Sitio de prueba con datos ilustrativos: no se indexa. Quitar esta línea solo con una marca real y datos reales. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://[DOMINIO]/{{SLUG}}.html">
+<meta name="theme-color" content="#2563EB">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{NOMBRE}} · KLINIKALIGN, El Poblado, Medellín">
+<meta property="og:description" content="{{DESC}}">
+<meta property="og:image" content="https://[DOMINIO]/img/og-imagen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://[DOMINIO]/{{SLUG}}.html">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>(function(h){h.className=h.className.replace('no-js','js');try{if(sessionStorage.getItem('kl-pasa')){sessionStorage.removeItem('kl-pasa');h.classList.add('kl-llega');}}catch(e){}})(document.documentElement);</script>
+<link rel="stylesheet" href="css/estilos.css?v=20261208c">
+</head>
+<body>
+
+<!-- Sprite: el isotipo de la marca (círculo + sonrisa, tomado del logo), los íconos de línea y los de cada tratamiento -->
+{{SPRITE}}
+
+{{NAV}}
+
+<main id="inicio">
+
+<!-- ===== INICIO Migas ===== -->
+<nav class="wrap migas" aria-label="Estás aquí">
+  <ol>
+    <li><a href="index.html"><svg aria-hidden="true"><use href="#flecha"/></svg> Inicio</a></li>
+    <li aria-current="page">{{NOMBRE}}</li>
+  </ol>
+</nav>
+<!-- ===== FIN Migas ===== -->
+
+<!-- ===== INICIO Tratamiento: portada ===== -->
+<section class="sec sec--pagina" aria-labelledby="titulo-trat">
+  <div class="wrap trat">
+    <div class="trat__copy">
+      <p class="eyebrow" data-reveal><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg> Tratamiento {{NUM}} de 06</p>
+{{ETIQUETA}}
+      <h1 class="h2 titulo-pagina" id="titulo-trat" data-split>{{H1A}} <span class="light">{{H1B}}</span></h1>
+      <p class="lead" data-reveal>{{LEAD}}</p>
+      <div class="trat__datos" data-reveal>
+        <p class="trat__precio"><small>Desde</small> <b>{{PRECIO}}</b> <span>{{PRECIO_EXTRA}}</span></p>
+        <dl class="trat__meta">
+{{META}}
+        </dl>
+      </div>
+      <div class="hero__actions" data-reveal>
+        <a class="btn btn--cta" data-wa="{{WA_TRAT}}" href="https://wa.me/573117426248" target="_blank" rel="noopener" data-magnetic>
+          <span class="roll" data-text="Agenda tu valoración">Agenda tu valoración</span>
+          <span class="btn__iso" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1000" d="M6 11.5C8 16 16 16 18 11.5"/></svg></span>
+        </a>
+        <a class="link-flecha" href="primera-cita.html">Así es tu primera cita <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+      </div>
+    </div>
+    <!-- El lente azul con el ícono del tratamiento, que se dibuja solo al llegar -->
+    <div class="trat__panel" aria-hidden="true">
+      <span class="trat__num">{{NUM}}</span>
+      <div class="trat__lente">
+        <span class="anillo anillo--1" data-anillo-trat></span>
+        <span class="anillo anillo--2" data-anillo-trat></span>
+        <svg class="trat__icono" data-trat-icono viewBox="0 0 24 24" focusable="false"><path pathLength="1000" d="{{ICONO}}"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== FIN Tratamiento: portada ===== -->
+
+<!-- ===== INICIO Tratamiento: para quién es y qué incluye ===== -->
+<section class="sec" aria-label="Para quién es y qué incluye">
+  <div class="wrap trat-info">
+    <div class="caja" data-reveal>
+      <h2 class="caja__t">¿Es <span class="light">para ti?</span></h2>
+      <ul class="checks">
+{{PARA_TI}}
+      </ul>
+    </div>
+    <div class="caja caja--hielo" data-reveal>
+      <h2 class="caja__t">Qué incluye <span class="light">el precio</span></h2>
+      <ul class="checks">
+{{INCLUYE}}
+      </ul>
+{{PAGO}}
+    </div>
+  </div>
+</section>
+<!-- ===== FIN Tratamiento: para quién es y qué incluye ===== -->
+
+<!-- ===== INICIO Tratamiento: paso a paso ===== -->
+<section class="sec" aria-labelledby="titulo-etapas">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow" data-reveal><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg> Paso a paso</p>
+      <h2 class="h2" id="titulo-etapas" data-split>Cómo es, <span class="light">de principio a fin.</span></h2>
+    </header>
+    <ol class="etapas">
+{{ETAPAS}}
+    </ol>
+  </div>
+</section>
+<!-- ===== FIN Tratamiento: paso a paso ===== -->
+
+<!-- ===== INICIO Tratamiento: preguntas ===== -->
+<section class="sec" aria-labelledby="titulo-faq-trat">
+  <div class="wrap faq">
+    <div class="faq__aside">
+      <header class="sec__head">
+        <p class="eyebrow" data-reveal><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg> Preguntas</p>
+        <h2 class="h2" id="titulo-faq-trat" data-split>Lo que nos preguntan <span class="light">{{FAQ_B}}</span></h2>
+      </header>
+      <div data-reveal>
+        <a class="link-flecha" href="preguntas.html">Ver todas las preguntas frecuentes <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+      </div>
+    </div>
+    <div class="faq__list">
+{{FAQ}}
+    </div>
+  </div>
+</section>
+<!-- ===== FIN Tratamiento: preguntas ===== -->
+
+<!-- ===== INICIO Otros tratamientos ===== -->
+<section class="sec" aria-labelledby="titulo-otros">
+  <div class="wrap">
+    <header class="sec__head">
+      <p class="eyebrow" data-reveal><svg class="iso-mini" aria-hidden="true"><use href="#iso"/></svg> Otros tratamientos</p>
+      <h2 class="h2" id="titulo-otros" data-split>También te <span class="light">podemos ayudar.</span></h2>
+    </header>
+    <ul class="otros">
+{{OTROS}}
+    </ul>
+  </div>
+</section>
+<!-- ===== FIN Otros tratamientos ===== -->
+
+<!-- ===== INICIO Cierre ===== -->
+<section class="sec cierre" id="contacto" aria-labelledby="titulo-cierre">
+  <div class="wrap">
+    <div class="cierre__box" data-cierre>
+      <div class="cierre__iso" aria-hidden="true">
+        <span class="cierre__anillo"></span>
+        <svg class="sonrisa sonrisa--cierre" data-sonrisa-cierre viewBox="0 0 300 96" focusable="false"><path pathLength="1000" d="M20 14C61 87 239 87 280 14"/></svg>
+      </div>
+      <h2 class="cierre__t" id="titulo-cierre" data-split>Tu sonrisa, <span class="light">alineada desde la primera cita.</span></h2>
+      <p class="cierre__txt" data-reveal>Escríbenos hoy y te damos cita esta semana. La valoración dura 30 minutos y sales con tu plan por escrito.</p>
+      <div data-reveal>
+        <a class="btn btn--blanco" data-wa="{{WA_CIERRE}}" href="https://wa.me/573117426248" target="_blank" rel="noopener" data-magnetic>
+          <span class="roll" data-text="Agenda tu valoración">Agenda tu valoración</span>
+          <span class="btn__iso" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1000" d="M6 11.5C8 16 16 16 18 11.5"/></svg></span>
+        </a>
+      </div>
+      <ul class="cierre__datos">
+        <li data-reveal><b>Horario</b> Lunes a viernes de 8:00 a 19:00. Sábados de 8:00 a 13:00.</li>
+        <li data-reveal><b>Dónde</b> El Poblado, Medellín. Te enviamos la ubicación por WhatsApp.</li>
+        <li data-reveal><b>Teléfono y WhatsApp</b> <a href="tel:+573117426248">+57 311 742 6248</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- ===== FIN Cierre ===== -->
+
+</main>
+
+{{PIE}}
+
+<!-- Burbuja de WhatsApp: siempre visible abajo a la derecha (pedido de la clínica) -->
+<a class="wa-burbuja" data-burbuja data-wa="Hola KLINIKALIGN, quiero información para agendar." href="https://wa.me/573117426248" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg aria-hidden="true"><use href="#whatsapp"/></svg>
+  <span class="wa-burbuja__txt" aria-hidden="true">¿Agendamos?</span>
+</a>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/sitio.js?v=20261208c" defer></script>
+</body>
+</html>

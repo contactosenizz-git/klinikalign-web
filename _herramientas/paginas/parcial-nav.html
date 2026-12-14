@@ -1,0 +1,35 @@
+<!-- ===== INICIO Navegación ===== -->
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a class="logo-link" href="{{LOGO_HREF}}" aria-label="KLINIKALIGN, inicio">
+      <!-- Logo tal cual (sus letras son texto, no curvas: ver Por validar en el LEEME) -->
+      <svg class="logo" viewBox="2 6 208 36" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KLINIKALIGN">
+        <circle cx="22" cy="24" r="16" fill="#2563EB"/>
+        <path d="M14 23C16.5 27.5 27.5 27.5 30 23" stroke="white" stroke-width="2.8" stroke-linecap="round"/>
+        <text x="46" y="30" fill="#18181B" font-family="sans-serif" font-size="22" font-weight="800" letter-spacing="0.5">KLINIK<tspan fill="#2563EB" font-weight="400">ALIGN</tspan></text>
+      </svg>
+    </a>
+    <ul class="nav__links" id="menu" data-lenis-prevent>
+      <!-- Tratamientos: se despliega con los seis tratamientos (cada uno tiene su página) -->
+      <li class="nav__sub{{SUB_ACTUAL}}" data-sub>
+        <button class="nav__subbtn" type="button" aria-expanded="false" aria-controls="sub-tratamientos" data-sub-btn>Tratamientos <svg class="nav__chev" aria-hidden="true"><use href="#chevron"/></svg></button>
+        <div class="submenu" id="sub-tratamientos">
+          <ul class="submenu__lista">
+{{SUB_ITEMS}}
+          </ul>
+          <a class="submenu__pie" href="primera-cita.html">¿No sabes cuál necesitas? Empieza por tu valoración <svg aria-hidden="true"><use href="#flecha"/></svg></a>
+        </div>
+      </li>
+      <li><a href="primera-cita.html"{{CUR_PRIMERA}}>Primera cita</a></li>
+      <li><a href="equipo.html"{{CUR_EQUIPO}}>Equipo</a></li>
+      <li><a href="{{OPINIONES_HREF}}">Opiniones</a></li>
+      <li><a href="preguntas.html"{{CUR_PREGUNTAS}}>Preguntas</a></li>
+    </ul>
+    <a class="btn btn--cta btn--sm nav__cta" data-wa="Hola KLINIKALIGN, quiero agendar una cita." href="https://wa.me/573117426248" target="_blank" rel="noopener">
+      <span class="roll" data-text="Agenda tu valoración">Agenda tu valoración</span>
+      <span class="btn__iso" aria-hidden="true"><svg viewBox="0 0 24 24"><path pathLength="1000" d="M6 11.5C8 16 16 16 18 11.5"/></svg></span>
+    </a>
+    <button class="nav__menu" type="button" data-menu aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><span></span><span></span></button>
+  </div>
+</header>
+<!-- ===== FIN Navegación ===== -->

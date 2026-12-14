@@ -1,0 +1,5 @@
+{
+  "etiqueta": "      <p class=\"etiqueta\" data-reveal>{{TXT}}</p>",
+  "cuotas": "      <div class=\"caja__nota\">\n        <p><b>Paga en hasta 12 cuotas.</b> En tu valoración te mostramos cuánto sería cada una.</p>\n        <a class=\"link-flecha\" data-wa=\"Hola KLINIKALIGN, quiero saber cómo pagar mi tratamiento de {{MINUS}} a cuotas.\" href=\"https://wa.me/573117426248\" target=\"_blank\" rel=\"noopener\">Preguntar por cuotas <svg aria-hidden=\"true\"><use href=\"#flecha\"/></svg></a>\n      </div>",
+  "contado": "      <div class=\"caja__nota\">\n        <p><b>Pagas el día de tu cita</b>, con tarjeta, transferencia o efectivo.</p>\n      </div>"
+}
